@@ -31,7 +31,7 @@ function renderBranches() {
       <div class="branch-card-top"><span class="branch-id">${branch.code}</span><span class="branch-kind">${branch.listed ? "Listed contact" : "Sample location"}</span></div>
       <div class="branch-card-main"><span class="branch-pin" aria-hidden="true">⌖</span><div><h3>${branch.city}</h3><span class="branch-state">${branch.state}</span></div></div>
       <p class="branch-address">${branch.address}</p>
-      <div class="branch-card-bottom">${branch.phone ? `<a href="tel:${branch.phone}" class="branch-phone">☎ <span>+91 ${branch.phone}</span></a><a href="tel:${branch.phone}" class="branch-action">Call branch ↗</a>` : `<span class="branch-phone">Contact details pending</span><span class="branch-action inactive">Service point</span>`}</div>
+      <div class="branch-card-bottom">${branch.phone ? `<a href="tel:${branch.phone}" class="branch-phone">☎ <span>+91 ${branch.phone}</span></a><a href="tel:${branch.phone}" class="branch-action">Call branch</a>` : `<span class="branch-phone">Contact details pending</span><span class="branch-action inactive">Service point</span>`}</div>
     </article>`).join("") : '<p class="empty-branches">No branches match your search. Try another city or state.</p>';
 }
 
@@ -59,7 +59,7 @@ function showTracking(rawNumber) {
   }
   result.innerHTML = `<article class="shipment">
     <div class="shipment-head"><span><i></i>${shipment.status}</span><b>${number}</b></div>
-    <div class="shipment-route"><div><small>ORIGIN</small><strong>${shipment.from}</strong></div><span aria-hidden="true">→</span><div><small>DESTINATION</small><strong>${shipment.to}</strong></div><div class="shipment-eta"><small>EST. DELIVERY</small><strong>${shipment.eta}</strong></div></div>
+    <div class="shipment-route"><div><small>ORIGIN</small><strong>${shipment.from}</strong></div><span aria-hidden="true">to</span><div><small>DESTINATION</small><strong>${shipment.to}</strong></div><div class="shipment-eta"><small>EST. DELIVERY</small><strong>${shipment.eta}</strong></div></div>
     <div class="shipment-meta">${shipment.pieces} <span>·</span> ${shipment.weight}</div>
     <div class="timeline">${shipment.events.map((event, index) => `<div class="timeline-event ${index === shipment.events.length - 1 ? "current" : ""}"><i></i><div><b>${event[1]}</b><small>${event[0]} · ${event[2]}</small></div></div>`).join("")}</div>
     <small class="shipment-note">Sample tracking record for site preview.</small>
