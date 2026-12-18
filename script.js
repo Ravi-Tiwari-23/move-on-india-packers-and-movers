@@ -8,9 +8,9 @@ const branches = [
 ];
 
 const shipments = {
-  VR240681: { from: "Patna", to: "Ranchi", status: "In transit", eta: "18 Dec 2026", pieces: "12 pieces", weight: "486 kg", events: [["16 Dec · 08:40", "Consignment booked", "Patna branch"], ["16 Dec · 13:15", "Loaded for dispatch", "Patna hub"], ["17 Dec · 06:20", "Departed for Ranchi", "Line haul"], ["18 Dec · 09:10", "Arrived at Ramgarh transit hub", "Ramgarh"]] },
-  VR240682: { from: "Dhanbad", to: "Patna", status: "Booked", eta: "19 Dec 2026", pieces: "4 pieces", weight: "212 kg", events: [["17 Dec · 11:25", "Consignment booked", "Dhanbad branch"], ["17 Dec · 12:10", "Pickup confirmed", "Dhanbad"]] },
-  VR240683: { from: "Ranchi", to: "Gaya", status: "Out for delivery", eta: "18 Dec 2026", pieces: "8 pieces", weight: "340 kg", events: [["16 Dec · 09:00", "Consignment booked", "Ranchi branch"], ["16 Dec · 16:30", "Loaded for dispatch", "Ranchi hub"], ["17 Dec · 07:50", "Arrived at Patna hub", "Patna"], ["18 Dec · 08:30", "Out for delivery", "Gaya"]] }
+  VR240681: { from: "Patna", to: "Ranchi", status: "On the way", meaning: "Your goods have left the booking branch and are moving toward Ranchi.", pieces: "12 packages", weight: "486 kg", events: [["16 Dec · 08:40", "Booked at the branch", "Patna"], ["16 Dec · 13:15", "Loaded onto a truck", "Patna"], ["17 Dec · 06:20", "Truck left for Ranchi", "On the road"], ["18 Dec · 09:10", "Reached a stop on the way", "Ramgarh"]] },
+  VR240682: { from: "Dhanbad", to: "Patna", status: "Booked", meaning: "The branch has received the booking. The goods are waiting to start their journey.", pieces: "4 packages", weight: "212 kg", events: [["17 Dec · 11:25", "Booked at the branch", "Dhanbad"], ["17 Dec · 12:10", "Pickup confirmed", "Dhanbad"]] },
+  VR240683: { from: "Ranchi", to: "Gaya", status: "Out for delivery", meaning: "Your goods have reached the local area and are going to the delivery address.", pieces: "8 packages", weight: "340 kg", events: [["16 Dec · 09:00", "Booked at the branch", "Ranchi"], ["16 Dec · 16:30", "Loaded onto a truck", "Ranchi"], ["17 Dec · 07:50", "Reached another branch", "Patna"], ["18 Dec · 08:30", "Going to the delivery address", "Gaya"]] }
 };
 
 const branchGrid = document.querySelector("#branch-grid");
@@ -28,10 +28,10 @@ function renderBranches() {
   document.querySelector("#count").textContent = `${matches.length} ${matches.length === 1 ? "location" : "locations"}`;
   branchGrid.innerHTML = matches.length ? matches.map(branch => `
     <article class="branch-card">
-      <div class="branch-card-top"><span class="branch-id">${branch.code}</span><span class="branch-kind">${branch.listed ? "Listed contact" : "Sample location"}</span></div>
+      <div class="branch-card-top"><span class="branch-id">${branch.code}</span><span class="branch-kind">${branch.listed ? "Phone available" : "Example city"}</span></div>
       <div class="branch-card-main"><span class="branch-pin" aria-hidden="true">⌖</span><div><h3>${branch.city}</h3><span class="branch-state">${branch.state}</span></div></div>
       <p class="branch-address">${branch.address}</p>
-      <div class="branch-card-bottom">${branch.phone ? `<a href="tel:${branch.phone}" class="branch-phone">☎ <span>+91 ${branch.phone}</span></a><a href="tel:${branch.phone}" class="branch-action">Call branch</a>` : `<span class="branch-phone">Contact details pending</span><span class="branch-action inactive">Service point</span>`}</div>
+      <div class="branch-card-bottom">${branch.phone ? `<a href="tel:${branch.phone}" class="branch-phone">☎ <span>+91 ${branch.phone}</span></a><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(branch.address)}" class="branch-action" target="_blank" rel="noopener noreferrer">View map</a>` : `<span class="branch-phone">Phone and address to be confirmed</span><a href="tel:9835362111" class="branch-action">Ask Ramgarh</a>`}</div>
     </article>`).join("") : '<p class="empty-branches">No branches match your search. Try another city or state.</p>';
 }
 
@@ -50,19 +50,20 @@ function showTracking(rawNumber) {
   const shipment = shipments[number];
   const result = document.querySelector("#result");
   if (!number) {
-    result.innerHTML = '<p class="tracking-error">Enter an LR number to check a consignment.</p>';
+    result.innerHTML = '<p class="tracking-error">Type the receipt number from your booking slip. You can try VR240681 to see an example.</p>';
     return;
   }
   if (!shipment) {
-    result.innerHTML = '<p class="tracking-error">No consignment found for that LR number. Check the number and try again.</p>';
+    result.innerHTML = '<p class="tracking-error">This number has no sample journey here. Try VR240681, or call your branch for a real delivery update.</p>';
     return;
   }
   result.innerHTML = `<article class="shipment">
     <div class="shipment-head"><span><i></i>${shipment.status}</span><b>${number}</b></div>
-    <div class="shipment-route"><div><small>ORIGIN</small><strong>${shipment.from}</strong></div><span aria-hidden="true">to</span><div><small>DESTINATION</small><strong>${shipment.to}</strong></div><div class="shipment-eta"><small>EST. DELIVERY</small><strong>${shipment.eta}</strong></div></div>
+    <p class="shipment-meaning">${shipment.meaning}</p>
+    <div class="shipment-route"><div><small>FROM</small><strong>${shipment.from}</strong></div><span aria-hidden="true">to</span><div><small>TO</small><strong>${shipment.to}</strong></div></div>
     <div class="shipment-meta">${shipment.pieces} <span>·</span> ${shipment.weight}</div>
     <div class="timeline">${shipment.events.map((event, index) => `<div class="timeline-event ${index === shipment.events.length - 1 ? "current" : ""}"><i></i><div><b>${event[1]}</b><small>${event[0]} · ${event[2]}</small></div></div>`).join("")}</div>
-    <small class="shipment-note">Sample tracking record for site preview.</small>
+    <div class="shipment-help"><small>Example journey. Dates and updates shown here are sample information.</small><a href="#branches">Find a branch to call</a></div>
   </article>`;
 }
 
