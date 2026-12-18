@@ -1,10 +1,10 @@
 const branches = [
   { city: "Ramgarh", state: "Jharkhand", address: "Raj Complex, near Shankar Shivalay Mandir, Nehru Road, Ramgarh 829122", phone: "9835362111", code: "JH-RMG", listed: true },
   { city: "Ranchi", state: "Jharkhand", address: "Near Bada Talab, Seva Sadan, Ranchi 834001", phone: "8210122253", code: "JH-RNC", listed: true },
-  { city: "Patna", state: "Bihar", address: "Transport Nagar, Pahari, Patna, Bihar", code: "BR-PAT" },
-  { city: "Gaya", state: "Bihar", address: "Gaya city service point, Bihar", code: "BR-GAY" },
-  { city: "Dhanbad", state: "Jharkhand", address: "Dhanbad city service point, Jharkhand", code: "JH-DHN" },
-  { city: "Jamshedpur", state: "Jharkhand", address: "Jamshedpur city service point, Jharkhand", code: "JH-JSR" }
+  { city: "Patna", state: "Bihar", address: "Example service city. Exact branch address is being confirmed.", code: "BR-PAT" },
+  { city: "Gaya", state: "Bihar", address: "Example service city. Exact branch address is being confirmed.", code: "BR-GAY" },
+  { city: "Dhanbad", state: "Jharkhand", address: "Example service city. Exact branch address is being confirmed.", code: "JH-DHN" },
+  { city: "Jamshedpur", state: "Jharkhand", address: "Example service city. Exact branch address is being confirmed.", code: "JH-JSR" }
 ];
 
 const shipments = {
@@ -31,7 +31,7 @@ function renderBranches() {
       <div class="branch-card-top"><span class="branch-id">${branch.code}</span><span class="branch-kind">${branch.listed ? "Phone available" : "Example city"}</span></div>
       <div class="branch-card-main"><span class="branch-pin" aria-hidden="true">⌖</span><div><h3>${branch.city}</h3><span class="branch-state">${branch.state}</span></div></div>
       <p class="branch-address">${branch.address}</p>
-      <div class="branch-card-bottom">${branch.phone ? `<a href="tel:${branch.phone}" class="branch-phone">☎ <span>+91 ${branch.phone}</span></a><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(branch.address)}" class="branch-action" target="_blank" rel="noopener noreferrer">View map</a>` : `<span class="branch-phone">Phone and address to be confirmed</span><a href="tel:9835362111" class="branch-action">Ask Ramgarh</a>`}</div>
+      <div class="branch-card-bottom">${branch.phone ? `<a href="tel:${branch.phone}" class="branch-phone">☎ <span>+91 ${branch.phone}</span></a><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(branch.address)}" class="branch-action" target="_blank" rel="noopener noreferrer">View map</a>` : `<span class="branch-phone">No local phone listed yet</span><a href="tel:9835362111" class="branch-action">Ask Ramgarh</a>`}</div>
     </article>`).join("") : '<p class="empty-branches">No branches match your search. Try another city or state.</p>';
 }
 
